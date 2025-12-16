@@ -1,9 +1,9 @@
 abstract class ThingsboardImage {
-  static final thingsBoardWithTitle =
-      'assets/images/thingsboard_with_title.svg';
+  static final sennseWithTitle =
+      'assets/images/sennse_with_title.svg';
   static final thingsboard = 'assets/images/thingsboard.svg';
-  static final thingsboardOuter = 'assets/images/thingsboard_outer.svg';
-  static final thingsboardCenter = 'assets/images/thingsboard_center.svg';
+  static final sennseOuter = 'assets/images/sennse_outer.svg';
+  static final sennseCenter = 'assets/images/sennse_center.svg';
   static final dashboardPlaceholder = 'assets/images/dashboard-placeholder.svg';
   static final deviceProfilePlaceholder =
       'assets/images/device-profile-placeholder.svg';

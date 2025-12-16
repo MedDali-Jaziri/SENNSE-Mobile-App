@@ -12,7 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
   thingsboard_client: ^1.1.0
-  intl: ^0.18.1
+  intl: ^0.19.1
   flutter_secure_storage: ^9.0.0
   flutter_speed_dial: ^7.0.0
   cupertino_icons: ^1.0.6
@@ -46,13 +46,18 @@ dependencies:
   preload_page_view: ^0.2.0
   flutter_localizations:
     sdk: flutter
-  firebase_core: ^2.24.2
+  firebase_core: ^2.27.0
   firebase_messaging: ^14.7.10
   flutter_local_notifications: ^16.3.0
   flutter_app_badger: ^1.5.0
   timeago: ^3.6.1
   flutter_slidable: ^3.0.1
+  dio:
 
+
+dependency_overrides:
+  intl: ^0.19.0
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -62,6 +67,8 @@ flutter:
   uses-material-design: true
   assets:
      - assets/images/
+     - assets/certs/
+     - assets/certs/server_cert.pem
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware.

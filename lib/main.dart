@@ -1,4 +1,5 @@
 import 'dart:developer';
+import 'dart:io';
 
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -8,7 +9,9 @@ import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:thingsboard_app/config/routes/router.dart';
 import 'package:thingsboard_app/core/context/tb_context.dart';
+import 'package:thingsboard_app/firebase_api.dart';
 import 'package:thingsboard_app/firebase_options.dart';
+import 'package:thingsboard_app/https.dart';
 import 'package:thingsboard_app/modules/dashboard/main_dashboard_page.dart';
 import 'package:thingsboard_app/utils/services/notification_service.dart';
 import 'package:thingsboard_app/widgets/two_page_view.dart';
@@ -32,11 +35,19 @@ void main() async {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
-
+    await FireBaseAPI().initNotification();
     FirebaseMessaging.onBackgroundMessage(backgroundHandler);
   } catch (e) {
+    print("This is an error of here: " + e.toString());
     log(e.toString());
   }
+
+  // final securityContext = SecurityContext.defaultContext;
+  // final data = await rootBundle.load('assets/certs/server_cert.pem');
+  // securityContext.setTrustedCertificatesBytes(data.buffer.asUint8List());
+  
+  HttpOverrides.global = new MyHttpOverrides();
+  
 
   runApp(ThingsboardApp());
 }
@@ -142,56 +153,61 @@ class ThingsboardAppState extends State<ThingsboardApp>
   }
 
   @override
-  Widget build(BuildContext context) {
-    SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
-        systemNavigationBarColor: Colors.white,
-        statusBarColor: Colors.white,
-        systemNavigationBarIconBrightness: Brightness.light));
-    return MaterialApp(
-        localizationsDelegates: [
-          S.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        supportedLocales: S.delegate.supportedLocales,
-        onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
-        themeMode: ThemeMode.light,
-        home: TwoPageView(
-            controller: _mainPageViewController,
-            first: MaterialApp(
-              key: mainAppKey,
-              scaffoldMessengerKey: appRouter.tbContext.messengerKey,
-              localizationsDelegates: [
-                S.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: S.delegate.supportedLocales,
-              onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
-              theme: tbTheme,
-              themeMode: ThemeMode.light,
-              darkTheme: tbDarkTheme,
-              onGenerateRoute: appRouter.router.generator,
-              navigatorObservers: [appRouter.tbContext.routeObserver],
-            ),
-            second: MaterialApp(
-              key: dashboardKey,
-              // scaffoldMessengerKey: appRouter.tbContext.messengerKey,
-              localizationsDelegates: [
-                S.delegate,
-                GlobalMaterialLocalizations.delegate,
-                GlobalWidgetsLocalizations.delegate,
-                GlobalCupertinoLocalizations.delegate,
-              ],
-              supportedLocales: S.delegate.supportedLocales,
-              onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
-              theme: tbTheme,
-              themeMode: ThemeMode.light,
-              darkTheme: tbDarkTheme,
-              home: MainDashboardPage(appRouter.tbContext,
-                  controller: _mainDashboardPageController),
-            )));
-  }
+  @override
+Widget build(BuildContext context) {
+  SystemChrome.setSystemUIOverlayStyle(SystemUiOverlayStyle(
+      systemNavigationBarColor: Colors.white,
+      statusBarColor: Colors.white,
+      systemNavigationBarIconBrightness: Brightness.light));
+  return MaterialApp(
+      debugShowCheckedModeBanner: false,  // Already set to false here
+      localizationsDelegates: [
+        S.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+      ],
+      supportedLocales: S.delegate.supportedLocales,
+      onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
+      themeMode: ThemeMode.light,
+      home: TwoPageView(
+          controller: _mainPageViewController,
+          first: MaterialApp(
+            key: mainAppKey,
+            debugShowCheckedModeBanner: false,  // Set to false here
+            scaffoldMessengerKey: appRouter.tbContext.messengerKey,
+            localizationsDelegates: [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: S.delegate.supportedLocales,
+            onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
+            theme: tbTheme,
+            themeMode: ThemeMode.light,
+            darkTheme: tbDarkTheme,
+            onGenerateRoute: appRouter.router.generator,
+            navigatorObservers: [appRouter.tbContext.routeObserver],
+          ),
+          second: MaterialApp(
+            key: dashboardKey,
+            debugShowCheckedModeBanner: false,  // Set to false here
+            // scaffoldMessengerKey: appRouter.tbContext.messengerKey,
+            localizationsDelegates: [
+              S.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: S.delegate.supportedLocales,
+            onGenerateTitle: (BuildContext context) => S.of(context).appTitle,
+            theme: tbTheme,
+            themeMode: ThemeMode.light,
+            darkTheme: tbDarkTheme,
+            home: MainDashboardPage(appRouter.tbContext,
+                controller: _mainDashboardPageController),
+          )));
+}
+
 }

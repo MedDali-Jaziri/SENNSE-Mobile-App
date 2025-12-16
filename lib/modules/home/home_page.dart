@@ -45,11 +45,11 @@ class _HomePageState extends TbContextState<HomePage>
         elevation: dashboardState ? 0 : 8,
         title: Center(
             child: Container(
-                height: 24,
-                child: SvgPicture.asset(ThingsboardImage.thingsBoardWithTitle,
-                    colorFilter: ColorFilter.mode(
-                        Theme.of(context).primaryColor, BlendMode.srcIn),
-                    semanticsLabel: 'ThingsBoard Logo'))),
+                height: 80,
+                child: SvgPicture.asset(ThingsboardImage.sennseWithTitle,
+                    // colorFilter: ColorFilter.mode(
+                    //     Theme.of(context).primaryColor, BlendMode.srcIn),
+                    semanticsLabel: 'SENNSE Logo'))),
         actions: [
           if (tbClient.isSystemAdmin())
             IconButton(

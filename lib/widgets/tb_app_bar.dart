@@ -22,7 +22,8 @@ class TbAppBar extends TbContextWidget implements PreferredSizeWidget {
       this.actions,
       this.elevation = 8,
       this.shadowColor,
-      this.showLoadingIndicator = false})
+      this.showLoadingIndicator = false,
+      })
       : preferredSize =
             Size.fromHeight(kToolbarHeight + (showLoadingIndicator ? 4 : 0)),
         super(tbContext);
